@@ -12,8 +12,8 @@ function enviarCorreoRecuperacion($email, $asunto, $mensaje) {
         $mail->isSMTP();
         $mail->Host = 'smtp.gmail.com'; // SMTP de Gmail
         $mail->SMTPAuth = true;
-        $mail->Username = 'jacobo.bemposta@gmail.com';
-        $mail->Password = 'mcnj hlfq bvqw xjrg';
+        $mail->Username = getenv('MAIL_USER') ?: '';
+        $mail->Password = getenv('MAIL_PASS') ?: '';
         $mail->SMTPSecure = 'tls';
         $mail->Port = 587;
         $mail->SMTPDebug = 3;
